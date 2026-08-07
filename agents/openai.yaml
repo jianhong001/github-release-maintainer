@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Release Maintainer"
+  short_description: "Safely publish and maintain GitHub projects"
+  default_prompt: "Use $github-release-maintainer to audit, publish, or review maintenance work for this GitHub project."
