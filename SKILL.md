@@ -1,11 +1,23 @@
 ---
 name: github-release-maintainer
-description: Safely prepare, publish, release, and maintain local projects on GitHub. Use when Codex needs to audit a project for public release, initialize Git, create or connect a GitHub repository, push main, prepare or publish a version Tag and GitHub Release, check open Issues, triage whether an Issue needs a fix, inspect Pull Requests, or judge whether a PR is safe and worthwhile to merge into main.
+description: Safely publish and maintain Codex Skill repositories on GitHub. Use only when Codex is creating or updating a Codex Skill and the user also wants to publish or sync that Skill to GitHub, or when checking Issues and Pull Requests for a GitHub repository whose primary artifact is a Codex Skill. Do not use for ordinary non-Skill GitHub projects.
 ---
 
 # GitHub Release Maintainer
 
-Turn a local project into a verified GitHub release, then maintain it through evidence-based Issue and Pull Request triage. Keep inspection automatic and read-only; place an explicit confirmation gate before every public or repository-changing action.
+Turn a local Codex Skill into a verified GitHub repository or release, then maintain that Skill repository through evidence-based Issue and Pull Request triage. Keep inspection automatic and read-only; place an explicit confirmation gate before every public or repository-changing action.
+
+## Confirm the Skill-only scope
+
+Use this workflow only when at least one condition holds:
+
+- create or update a Codex Skill and publish or sync it to GitHub;
+- publish a Tag or Release for a Codex Skill repository;
+- inspect or maintain Issues and Pull Requests for a repository whose primary artifact is a Codex Skill.
+
+Verify that the target contains or is expected to contain a valid `SKILL.md`. Do not use this Skill for ordinary applications, websites, libraries, documents, or other non-Skill GitHub projects; route those tasks to the general GitHub workflow instead.
+
+For Skill creation or updates, use the official `$skill-creator` workflow first. Initialize new Skills with its `init_skill.py`, keep only essential resources, keep `agents/openai.yaml` consistent with `SKILL.md`, and run its `quick_validate.py` before GitHub publication.
 
 ## Resolve the operating context
 
@@ -36,18 +48,19 @@ Treat repository creation, Release publication, and merging as separate confirma
 
 Do not display credentials or token values. Do not perform paid operations without a bounded cost disclosure and explicit confirmation.
 
-## Prepare a project for GitHub
+## Prepare a Codex Skill for GitHub
 
 Run a release-readiness audit before creating the repository or pushing:
 
 1. Inspect tracked and untracked files and preserve unrelated user changes.
 2. Confirm the default branch should be `main`, the intended remote name, repository owner/name, and visibility.
-3. Check that project documentation matches real behavior and includes the problem, features, installation, usage, and realistic input/output examples when applicable.
-4. Check version metadata, package/plugin manifests, license, author attribution, links, and release name for consistency.
-5. Search for TODO placeholders, stale claims, local absolute paths, temporary files, test debris, private notes, passwords, API keys, tokens, credentials, certificates, and other content that should not be public. Report secret findings by file and type without printing the secret value.
-6. Run the project tests, linters, build, and official validators appropriate to the project. Do not claim visual, platform, or integration verification that was not actually performed.
-7. Explain blockers and fix only changes within the authorized project scope. Re-run relevant checks after edits.
-8. Require a clean or intentionally understood worktree before release.
+3. Check that `SKILL.md` frontmatter accurately describes both capability and narrow trigger conditions. Keep all trigger guidance in the description.
+4. Check that the body uses imperative instructions, `agents/openai.yaml` matches the Skill, bundled resources are necessary, and no scaffold TODO remains.
+5. Check license, author attribution, links, repository name, and release name for consistency. Avoid adding auxiliary README or changelog files unless the user explicitly requests them; `SKILL.md` is the canonical Skill documentation.
+6. Search for TODO placeholders, stale claims, local absolute paths, temporary files, test debris, private notes, passwords, API keys, tokens, credentials, certificates, and other content that should not be public. Report secret findings by file and type without printing the secret value.
+7. Run `quick_validate.py` and any tests for bundled scripts. Run other validators only when the Skill is also part of a plugin or package. Do not claim verification that was not actually performed.
+8. Explain blockers and fix only changes within the authorized Skill scope. Re-run relevant checks after edits.
+9. Require a clean or intentionally understood worktree before release.
 
 For a new local repository, initialize Git only after the project root is confirmed. Set the default branch to `main`, stage only intended files, review the staged diff, and create an intentional first commit. Do not initialize Git in a parent directory by accident.
 

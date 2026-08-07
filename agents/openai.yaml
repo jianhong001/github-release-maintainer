@@ -1,4 +1,4 @@
 interface:
-  display_name: "GitHub Release Maintainer"
-  short_description: "Safely publish and maintain GitHub projects"
-  default_prompt: "Use $github-release-maintainer to audit, publish, or review maintenance work for this GitHub project."
+  display_name: "GitHub Skill Release Maintainer"
+  short_description: "Publish and maintain Codex skills on GitHub"
+  default_prompt: "Use $github-release-maintainer to publish this Codex Skill to GitHub or review maintenance work for its repository."
