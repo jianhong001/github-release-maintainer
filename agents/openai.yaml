@@ -1,4 +1,4 @@
 interface:
   display_name: "Codex Skill GitHub Lifecycle"
-  short_description: "Build, publish, and maintain Codex skills"
-  default_prompt: "Use $github-release-maintainer to validate this Codex Skill, prepare a bounded GitHub publication, or triage its repository maintenance."
+  short_description: "Safely publish and maintain standalone skills"
+  default_prompt: "Use $github-release-maintainer to validate this standalone Codex Skill, prepare its bounded GitHub publication, or safely triage its repository."
