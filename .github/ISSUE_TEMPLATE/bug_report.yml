@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible problem without including secrets or private data.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Do not publish vulnerabilities or secrets here. Use the private Security reporting flow instead.
+  - type: input
+    id: version
+    attributes:
+      label: Release, Tag, or commit
+      placeholder: v0.1.0 or a commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Actual behavior
+      description: Describe what happened without pasting credentials, private paths, or private prompts.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include only the smallest sanitized steps needed to reproduce the problem.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I removed secrets, personal data, private paths, and exploit details.
+          required: true
