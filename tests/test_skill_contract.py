@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = (ROOT / "SKILL.md").read_text(encoding="utf-8")
 OPENAI = (ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
+README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 class SkillContractTests(unittest.TestCase):
@@ -55,8 +56,18 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("$github-release-maintainer", OPENAI)
         self.assertIn("Codex Skill", OPENAI)
 
+    def test_readme_matches_public_contract(self):
+        required = (
+            "独立的 Codex Skill 仓库",
+            "普通网站、应用、文档或通用软件仓库",
+            "外部 Pull Request 默认只做静态审查",
+            "https://github.com/jianhong001/github-release-maintainer",
+        )
+        for phrase in required:
+            self.assertIn(phrase, README)
+
     def test_no_real_machine_paths_or_obvious_secret_values(self):
-        public_files = [SKILL, OPENAI]
+        public_files = [SKILL, OPENAI, README]
         forbidden = (
             re.compile(r"/Users/[^/<\s]+/"),
             re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}"),
